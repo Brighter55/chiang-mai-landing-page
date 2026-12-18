@@ -1,6 +1,7 @@
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { OrderNowDropdown } from '@/components/order-now-dropdown'
+import { SnowDrift } from '@/components/snow-art'
 import { usePageMeta } from '@/hooks/use-page-meta'
 
 const assetImages = {
@@ -28,16 +29,27 @@ export function TermsPage() {
         primaryAction={
           <OrderNowDropdown
             align="end"
-            triggerClassName="h-12 rounded-full px-6 text-sm font-bold shadow-lg transition-all hover:-translate-y-0.5 hover:scale-105"
+            triggerClassName="h-12 px-6 text-sm font-bold hover:-translate-y-0.5 hover:scale-105"
           />
         }
       />
 
-      <main className="mx-auto max-w-3xl px-4 py-16 md:py-24">
-        <h1 className="mb-2 text-4xl font-extrabold text-foreground md:text-5xl">Terms of Service</h1>
-        <p className="mb-10 text-sm text-muted-foreground"><strong>Last Updated: July 10, 2026</strong></p>
+      <main className="legal-main grow">
+        <div className="legal-hero">
+          <div className="mx-auto max-w-3xl">
+            <h1 className="festive-title mb-2 text-4xl font-extrabold leading-[1.15] text-white md:text-5xl">
+              Terms of Service
+            </h1>
+            <p className="mb-0 text-sm text-muted-foreground">
+              <strong>Last Updated: July 10, 2026</strong>
+            </p>
+          </div>
+        </div>
 
-        <div className="space-y-8 text-muted-foreground">
+        <SnowDrift variant="pile" />
+
+        <div className="mx-auto max-w-3xl px-4 pb-24 pt-14 md:pb-28 md:pt-16">
+        <div className="space-y-8 leading-relaxed text-muted-foreground">
           <section>
             <h2 className="mb-4 text-2xl font-bold text-foreground">Chiang Mai – SMS Terms of Service</h2>
             <p>
@@ -110,6 +122,7 @@ export function TermsPage() {
               <a href="mailto:bestthaistl@gmail.com" className="text-primary underline hover:opacity-80">bestthaistl@gmail.com</a>
             </p>
           </section>
+        </div>
         </div>
       </main>
 

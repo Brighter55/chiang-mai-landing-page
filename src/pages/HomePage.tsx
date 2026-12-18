@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Sparkles, ThumbsUp } from 'lucide-react'
 
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { OrderNowDropdown } from '@/components/order-now-dropdown'
 import { LogoCarousel } from '@/components/logo-carousel'
 import { ImagePopup } from '@/components/image-popup'
-import { SmsOptInForm } from '@/components/sms-opt-in-form'
+import { CarouselArrow } from '@/components/carousel-arrow'
+import { SnowDrift } from '@/components/snow-art'
 import { usePageMeta } from '@/hooks/use-page-meta'
 
 /**
@@ -487,158 +489,145 @@ export function HomePage() {
         primaryAction={
           <OrderNowDropdown
             align="end"
-            triggerClassName="h-12 rounded-full px-6 text-sm font-bold shadow-lg transition-all hover:-translate-y-0.5 hover:scale-105"
+            triggerClassName="h-12 px-6 text-sm font-bold hover:-translate-y-0.5 hover:scale-105"
           />
         }
       />
 
-      <main className="relative overflow-hidden px-4 pb-24 pt-16">
-        <div className="absolute left-0 top-20 hidden lg:block">
-          <div className="floating-card origin-center -rotate-12">
-            <div className="relative">
-              <img
-                src={assetImages.khaoSoi}
-                alt="Delicious food"
-                className="h-48 w-48 rounded-[2rem] border-8 border-border object-cover shadow-xl"
-              />
-              <div className="absolute -bottom-4 -right-4">
-                <div className="rotate-12 rounded-lg border-2 border-border bg-primary p-2 text-primary-foreground shadow-lg">
-                  <span role="img" aria-label="thumbs up" className="text-lg">
-                    👍
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="absolute right-0 top-24 hidden lg:block">
-          <div className="floating-card origin-center rotate-12">
-            <div className="relative">
-              <img
-                src={assetImages.saiOua}
-                alt="Healthy dish"
-                className="h-48 w-48 rounded-[2rem] border-8 border-border object-cover shadow-xl"
-              />
-              <div className="absolute -left-6 -top-6">
-                <div className="-rotate-12 rounded-full border-2 border-border bg-secondary px-4 py-2 text-xl font-black text-secondary-foreground shadow-lg">
-                  😎
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <h1 className="mb-8 text-5xl font-extrabold leading-tight tracking-tight text-foreground md:text-7xl">
-            Experience Thai Cuisine
-          </h1>
-          <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Crafted fresh, dish by dish, with traditional recipes and bold Thai flavors.
-          </p>
-          <OrderNowDropdown
-            align="center"
-            contentClassName="mt-5"
-            triggerClassName="h-14 px-10 text-lg font-bold shadow-lg transition-all hover:scale-105"
-          />
-        </div>
-
-        <section className="mx-auto mt-20 max-w-6xl px-4" id="gallery">
-          <div className="overflow-hidden rounded-[2rem] border-4 border-border shadow-2xl">
-            <video
-              src="/assets/landing%20vid%20v2.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              disablePictureInPicture
-              disableRemotePlayback
-              className="aspect-video w-full object-cover"
-              style={{ pointerEvents: 'none' }}
-            />
-          </div>
-        </section>
-
-        <section className="mx-auto mt-16 max-w-6xl px-4 text-center">
-          <h2 className="mb-10 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground opacity-70">
-            Rated Highly Across Google, Yelp & More
-          </h2>
-          <div className="mt-6 opacity-90">
-            <LogoCarousel items={reviewCarouselItems} durationSeconds={28} pauseOnHover />
-          </div>
-        </section>
-
-        <section className="mx-auto mb-32 mt-24 max-w-6xl px-4">
-          <div className="mb-16 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl text-center md:text-left">
-              <span className="mb-4 block text-sm font-bold uppercase tracking-[0.3em] text-destructive">
-                Testimonial
-              </span>
-              <h2 className="text-5xl font-bold text-foreground md:text-6xl">
-                What Our Customers Say
-              </h2>
-            </div>
-            {/* Navigation buttons moved outside the card grid */}
-          </div>
-          <div className="relative mb-16">
-            <button
-              type="button"
-              aria-label="Previous testimonials"
-              className="absolute -left-4 top-1/2 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline/60 bg-background/90 text-primary shadow-lg backdrop-blur-sm transition-transform hover:scale-105 md:-left-16"
-              onClick={() => scrollTestimonials(-1)}
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M15 18l-6-6 6-6"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2.5"
+      <main className="relative overflow-hidden pb-24">
+        <div className="home-top">
+          <div className="absolute left-0 top-6 z-20 hidden lg:left-3 lg:block">
+            <div className="floating-card origin-center -rotate-12">
+              <div className="relative">
+                <img
+                  src={assetImages.khaoSoi}
+                  alt="Delicious food"
+                  className="h-48 w-48 rounded-[2rem] border-8 border-border object-cover shadow-[0_20px_25px_-5px_rgba(0,0,0,0.55),0_8px_10px_-6px_rgba(0,0,0,0.45)]"
                 />
-              </svg>
-            </button>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {visibleTestimonials.map((item) => (
-                <div
-                  key={item.name}
-                  className="rounded-[2rem] border border-border/30 bg-card p-10 shadow-xl"
-                >
-                  <div className="mb-6 flex gap-1 text-xl text-destructive">★★★★★</div>
-                  <p className="mb-10 leading-relaxed text-muted-foreground">{item.quote}</p>
-                  <div className="flex items-end justify-between gap-4">
-                    <div>
-                      <p className="font-bold text-foreground">{item.name}</p>
-                      <p className="text-sm text-muted-foreground">{item.location}</p>
-                    </div>
-                    <img
-                      src={item.logoSrc}
-                      alt={item.logoAlt}
-                      className="h-6 w-6 shrink-0 object-contain"
-                      loading="lazy"
-                    />
+                <div className="absolute -bottom-4 -right-4">
+                  <div className="flex h-[46px] w-[46px] rotate-12 items-center justify-center rounded-[14px] border-2 border-border bg-[linear-gradient(180deg,#ff3a3f_0%,#d10a20_100%)] text-[#fffaf2] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.45),0_4px_6px_-4px_rgba(0,0,0,0.4)]">
+                    <ThumbsUp className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
                   </div>
                 </div>
-              ))}
+              </div>
             </div>
-            <button
-              type="button"
-              aria-label="Next testimonials"
-              className="absolute -right-4 top-1/2 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline/60 bg-background/90 text-primary shadow-lg backdrop-blur-sm transition-transform hover:scale-105 md:-right-16"
-              onClick={() => scrollTestimonials(1)}
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M9 6l6 6-6 6"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2.5"
-                />
-              </svg>
-            </button>
           </div>
-        </section>
+
+          <div className="absolute right-0 top-10 z-20 hidden lg:right-3 lg:block">
+            <div className="floating-card origin-center rotate-12">
+              <div className="relative">
+                <img
+                  src={assetImages.saiOua}
+                  alt="Healthy dish"
+                  className="h-48 w-48 rounded-[2rem] border-8 border-border object-cover shadow-[0_20px_25px_-5px_rgba(0,0,0,0.55),0_8px_10px_-6px_rgba(0,0,0,0.45)]"
+                />
+                <div className="absolute -left-[18px] -top-[18px]">
+                  <div className="flex h-[54px] w-[54px] -rotate-12 items-center justify-center rounded-full border-2 border-border bg-secondary text-secondary-foreground shadow-[0_10px_15px_-3px_rgba(0,0,0,0.45),0_4px_6px_-4px_rgba(0,0,0,0.4)]">
+                    <Sparkles className="h-[26px] w-[26px]" strokeWidth={2.2} aria-hidden="true" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-4xl px-4 text-center lg:max-w-lg min-[1440px]:max-w-4xl!">
+            <h1 className="festive-title mb-8 text-5xl font-extrabold leading-[1.2] tracking-tight text-foreground md:text-7xl lg:text-[56px] min-[1440px]:text-7xl!">
+              Experience Thai Cuisine
+            </h1>
+            <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+              Crafted fresh, dish by dish, with traditional recipes and bold Thai flavors.
+            </p>
+            <OrderNowDropdown
+              align="center"
+              contentClassName="mt-5"
+              triggerClassName="h-14 px-10 text-lg font-bold hover:scale-105"
+            />
+          </div>
+
+          <section className="relative z-20 mx-auto mt-20 max-w-6xl px-4" id="gallery">
+            <div className="overflow-hidden rounded-[2rem] border-4 border-border bg-[#160a0c] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.65)]">
+              <video
+                src="/assets/landing%20vid%20v2.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                disablePictureInPicture
+                disableRemotePlayback
+                className="aspect-video w-full object-cover"
+                style={{ pointerEvents: 'none' }}
+              />
+            </div>
+          </section>
+
+          <section className="relative mx-auto mt-16 max-w-6xl px-4 text-center">
+            <h2 className="mb-10 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground opacity-70">
+              Rated Highly Across Google, Yelp & More
+            </h2>
+            <div className="relative z-20 mt-6 opacity-90">
+              <LogoCarousel items={reviewCarouselItems} durationSeconds={28} pauseOnHover />
+            </div>
+          </section>
+        </div>
+
+        <SnowDrift variant="top" />
+
+        <div className="snow-field">
+          <section className="mx-auto max-w-6xl px-4 pt-24">
+            <div className="mb-16 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl text-center md:text-left">
+                <span className="mb-4 block text-sm font-bold uppercase tracking-[0.3em] text-[#b60d18]">
+                  Testimonial
+                </span>
+                <h2 className="text-5xl font-bold leading-[1.08] text-[#102a3f] md:text-6xl">
+                  What Our Customers Say
+                </h2>
+              </div>
+            </div>
+            <div className="relative">
+              <CarouselArrow
+                direction="prev"
+                tone="red"
+                label="Previous testimonials"
+                onClick={() => scrollTestimonials(-1)}
+                className="-left-4 md:-left-16"
+              />
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                {visibleTestimonials.map((item) => (
+                  <div
+                    key={item.name}
+                    className="relative z-20 rounded-[2rem] border-2 border-[#fff3d6]/30 bg-[linear-gradient(180deg,#a80d17_0%,#7f0912_100%)] p-10 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.4),0_8px_10px_-6px_rgba(0,0,0,0.35)]"
+                  >
+                    <div className="mb-6 flex gap-1 text-xl text-[#ffd83d]">★★★★★</div>
+                    <p className="mb-10 whitespace-pre-line leading-relaxed text-muted-foreground">
+                      {item.quote}
+                    </p>
+                    <div className="flex items-end justify-between gap-4">
+                      <div>
+                        <p className="font-bold text-foreground">{item.name}</p>
+                        <p className="text-sm text-muted-foreground">{item.location}</p>
+                      </div>
+                      <img
+                        src={item.logoSrc}
+                        alt={item.logoAlt}
+                        className="h-6 w-6 shrink-0 object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <CarouselArrow
+                direction="next"
+                tone="red"
+                label="Next testimonials"
+                onClick={() => scrollTestimonials(1)}
+                className="-right-4 md:-right-16"
+              />
+            </div>
+          </section>
+        </div>
 
         <section className="mx-auto mb-32 mt-24 max-w-6xl px-4" id="menu">
           <div className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
@@ -650,27 +639,17 @@ export function HomePage() {
             {/* Navigation buttons inside carousel wrapper */}
           </div>
           <div className="relative">
-            <button
-              type="button"
-              aria-label="Previous small plates"
-              className="absolute -left-4 top-1/2 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline/60 bg-background/90 text-primary shadow-lg backdrop-blur-sm transition-transform hover:scale-105 md:-left-16"
+            <CarouselArrow
+              direction="prev"
+              label="Previous small plates"
               onClick={() => scrollPlates(-1)}
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M15 18l-6-6 6-6"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2.5"
-                />
-              </svg>
-            </button>
+              className="-left-4 md:-left-16"
+            />
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {visiblePlates.map((item) => (
               <div
                 key={item.title}
-                className={`relative cursor-pointer rounded-[2rem] border border-border/30 bg-muted shadow-xl transition-shadow hover:shadow-2xl ${flippedPlate === item.title ? 'card-flipped' : ''}`}
+                className={`relative z-20 cursor-pointer rounded-[2rem] border border-border/30 bg-muted shadow-[0_20px_25px_-5px_rgba(0,0,0,0.45),0_8px_10px_-6px_rgba(0,0,0,0.4)] transition-shadow hover:shadow-2xl ${flippedPlate === item.title ? 'card-flipped' : ''}`}
                 style={{ perspective: '1200px' }}
                 onClick={() => item.description && setFlippedPlate(flippedPlate === item.title ? null : item.title)}
               >
@@ -683,7 +662,7 @@ export function HomePage() {
                       className="h-full w-full object-cover"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0e0406]/90 via-[#0e0406]/15 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-8">
                       <h3 className="whitespace-pre-line text-xl font-bold leading-tight text-white">
                         {item.title}
@@ -736,22 +715,12 @@ export function HomePage() {
               </div>
             ))}
           </div>
-            <button
-              type="button"
-              aria-label="Next small plates"
-              className="absolute -right-4 top-1/2 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline/60 bg-background/90 text-primary shadow-lg backdrop-blur-sm transition-transform hover:scale-105 md:-right-16"
+            <CarouselArrow
+              direction="next"
+              label="Next small plates"
               onClick={() => scrollPlates(1)}
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M9 6l6 6-6 6"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2.5"
-                />
-              </svg>
-            </button>
+              className="-right-4 md:-right-16"
+            />
           </div>
         </section>
 
@@ -761,32 +730,22 @@ export function HomePage() {
               <h2 className="mb-2 text-4xl font-bold text-foreground md:text-5xl">
                 Entrees
               </h2>
-              <div className="h-1.5 w-20 rounded-full bg-accent" />
+              <div className="hearth-bar" aria-hidden="true" />
             </div>
             {/* Navigation buttons inside carousel wrapper */}
           </div>
           <div className="relative">
-            <button
-              type="button"
-              aria-label="Previous entrees"
-              className="absolute -left-4 top-1/2 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline/60 bg-background/90 text-primary shadow-lg backdrop-blur-sm transition-transform hover:scale-105 md:-left-16"
+            <CarouselArrow
+              direction="prev"
+              label="Previous entrees"
               onClick={() => scrollEntrees(-1)}
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M15 18l-6-6 6-6"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2.5"
-                />
-              </svg>
-            </button>
+              className="-left-4 md:-left-16"
+            />
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {visibleEntrees.map((item) => (
               <div
                 key={item.title}
-                className={`relative cursor-pointer rounded-[2rem] border border-border/30 bg-muted shadow-xl transition-shadow hover:shadow-2xl ${flippedEntree === item.title ? 'card-flipped' : ''}`}
+                className={`relative z-20 cursor-pointer rounded-[2rem] border border-border/30 bg-muted shadow-[0_20px_25px_-5px_rgba(0,0,0,0.45),0_8px_10px_-6px_rgba(0,0,0,0.4)] transition-shadow hover:shadow-2xl ${flippedEntree === item.title ? 'card-flipped' : ''}`}
                 style={{ perspective: '1200px' }}
                 onClick={() => item.description && setFlippedEntree(flippedEntree === item.title ? null : item.title)}
               >
@@ -799,7 +758,7 @@ export function HomePage() {
                       className="h-full w-full object-cover"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0e0406]/90 via-[#0e0406]/15 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-8">
                       <h3 className="whitespace-pre-line text-xl font-bold leading-tight text-white">
                         {item.title}
@@ -852,22 +811,12 @@ export function HomePage() {
               </div>
             ))}
           </div>
-            <button
-              type="button"
-              aria-label="Next entrees"
-              className="absolute -right-4 top-1/2 z-40 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline/60 bg-background/90 text-primary shadow-lg backdrop-blur-sm transition-transform hover:scale-105 md:-right-16"
+            <CarouselArrow
+              direction="next"
+              label="Next entrees"
               onClick={() => scrollEntrees(1)}
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M9 6l6 6-6 6"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2.5"
-                />
-              </svg>
-            </button>
+              className="-right-4 md:-right-16"
+            />
           </div>
         </section>
 
@@ -877,7 +826,7 @@ export function HomePage() {
               <h2 className="mb-2 text-4xl font-bold text-foreground md:text-5xl">
                 Beverages
               </h2>
-              <div className="h-1.5 w-20 rounded-full bg-accent" />
+              <div className="hearth-bar" aria-hidden="true" />
             </div>
           </div>
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
@@ -899,10 +848,6 @@ export function HomePage() {
               </div>
             ))}
           </div>
-        </section>
-
-        <section className="mx-auto mb-32 max-w-md px-4">
-          <SmsOptInForm />
         </section>
       </main>
 

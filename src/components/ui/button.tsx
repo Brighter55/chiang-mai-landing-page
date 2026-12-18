@@ -11,6 +11,8 @@ const buttonVariants = cva(
       variant: {
         default:
           'bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:-translate-y-0.5 hover:bg-primary/90',
+        festive:
+          'bg-[linear-gradient(180deg,#ffffff_0%,#fff0d2_100%)] text-[#b60d18] shadow-[0_10px_15px_-3px_rgba(60,0,0,0.45),0_4px_6px_-4px_rgba(60,0,0,0.4),0_0_0_2px_rgba(255,255,255,0.35),0_0_34px_-4px_rgba(255,235,160,0.6)] hover:bg-[linear-gradient(180deg,#ffffff_0%,#fff0d2_100%)] hover:brightness-[1.03] focus-visible:outline-[#b60d18] focus-visible:ring-offset-2',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
@@ -51,4 +53,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
 Button.displayName = 'Button'
 
-export { Button, buttonVariants }
+export { Button }

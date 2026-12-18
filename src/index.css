@@ -24,6 +24,12 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-outline: var(--outline);
+  --color-on-primary: var(--on-primary);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-highest: var(--surface-container-highest);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -38,6 +44,8 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: #097742;
+    color-scheme: dark;
   }
 
   body {
@@ -45,7 +53,8 @@
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
-    background-color: #151311;
+    background-color: #097742;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
   #root {
@@ -54,28 +63,115 @@
 }
 
 .stitch-theme {
-  --background: #151311;
-  --foreground: #e8e1dd;
-  --card: #2d2927;
-  --card-foreground: #e8e1dd;
-  --popover: #383432;
-  --popover-foreground: #e8e1dd;
-  --primary: #e6bea8;
-  --on-primary: #432b1b;
-  --primary-foreground: #432b1b;
-  --secondary: #b0cbd0;
-  --secondary-foreground: #1a3438;
-  --muted: #1e1b19;
-  --muted-foreground: #d3c3bb;
-  --accent: #f58232;
-  --accent-foreground: #ffffff;
-  --destructive: #ffb4ab;
-  --destructive-foreground: #690005;
-  --border: #50453f;
-  --input: #50453f;
-  --ring: #e6bea8;
+  --background: #097742;
+  --foreground: #ffffff;
+  --card: #9c0c15;
+  --card-foreground: #ffffff;
+  --popover: #b80e18;
+  --popover-foreground: #ffffff;
+  --primary: #ffe566;
+  --on-primary: #5a0a0e;
+  --primary-foreground: #5a0a0e;
+  --secondary: #ffd83d;
+  --secondary-foreground: #5a0a0e;
+  --muted: #076639;
+  --muted-foreground: #f4fff6;
+  --accent: #ffd83d;
+  --accent-foreground: #5a0a0e;
+  --destructive: #ffd83d;
+  --destructive-foreground: #5a0a0e;
+  --border: #fff3d6;
+  --input: #fff3d6;
+  --ring: #ffe566;
+  --outline: #ffe9b8;
+  --surface-container-highest: #ffffff;
+  --on-surface: #064d2b;
+  --on-surface-variant: #f4fff6;
+  --surface-container-low: #066a3a;
+  --card-back: #8e0a14;
   --radius: 1rem;
   font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Christmas seasonal surfaces ── */
+.home-top {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 72px;
+  background: linear-gradient(180deg, #e40e19 0, #d60b16 100%);
+}
+
+.snow-band {
+  position: relative;
+  height: clamp(140px, 14vw, 280px);
+  overflow: hidden;
+  background-color: #d60b16;
+  line-height: 0;
+}
+
+.snow-band > svg {
+  display: block;
+  width: 100%;
+  height: calc(100% + 2px);
+}
+
+.snow-field {
+  position: relative;
+  padding-bottom: 8rem;
+  background: linear-gradient(180deg, #eef6ff 0%, #ffffff 42%, #e9f2fc 100%);
+}
+
+.gallery-top {
+  padding: 64px 0 48px;
+  background: linear-gradient(180deg, #e40e19 0, #d60b16 100%);
+}
+
+.legal-hero {
+  padding: 64px 16px 40px;
+  background: linear-gradient(180deg, #e40e19 0, #d60b16 100%);
+}
+
+.festive-title {
+  text-shadow:
+    0 3px 0 rgba(120, 0, 8, 0.35),
+    0 0 48px rgba(255, 235, 160, 0.35);
+}
+
+.hearth-bar {
+  height: 6px;
+  width: 80px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 22px -2px rgba(255, 210, 63, 0.75);
+}
+
+.snow-field .hearth-bar {
+  background: linear-gradient(90deg, #e40e19 0%, #097742 100%);
+  box-shadow: 0 6px 16px -6px rgba(9, 119, 66, 0.55);
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .home-top {
+    padding-top: 72px;
+  }
+
+  .gallery-top {
+    padding: 80px 0 56px;
+  }
+
+  .legal-hero {
+    padding: 96px 16px 56px;
+  }
 }
 
 .floating-card {
@@ -121,7 +217,7 @@
 
 .carousel-item.active {
   z-index: 30;
-  box-shadow: 0 25px 50px -12px rgba(145, 112, 93, 0.3);
+  box-shadow: 0 25px 50px -12px rgba(255, 40, 50, 0.7);
 }
 
 /* ── Card flip ── */
@@ -156,7 +252,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  background-color: #312a23;
+  background-color: var(--card-back, #8e0a14);
   padding: 1.5rem;
   text-align: left;
 }
@@ -190,6 +286,8 @@
 }
 
 .logo-marquee__track {
+  position: relative;
+  z-index: 20;
   display: flex;
   gap: 1.5rem;
   width: max-content;
@@ -230,7 +328,7 @@
 }
 
 .logo-marquee__stars {
-  color: #f5c24b;
+  color: #ffd83d;
   font-size: 0.95rem;
 }
 

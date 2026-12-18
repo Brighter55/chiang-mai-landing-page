@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { OrderNowDropdown } from '@/components/order-now-dropdown'
+import { CarouselArrow } from '@/components/carousel-arrow'
+import { SnowDrift } from '@/components/snow-art'
 import { usePageMeta } from '@/hooks/use-page-meta'
 
 const assetImages = {
@@ -298,52 +300,46 @@ export function GalleryPage() {
         primaryAction={
           <OrderNowDropdown
             align="end"
-            triggerClassName="h-12 rounded-full px-6 text-sm font-bold shadow-lg transition-all hover:-translate-y-0.5 hover:scale-105"
+            triggerClassName="h-12 px-6 text-sm font-bold hover:-translate-y-0.5 hover:scale-105"
           />
         }
       />
 
-      <main className="grow pb-24 pt-16 md:pb-28 md:pt-20">
-        <section className="px-4 text-center md:px-12">
-          <h1 className="mb-4 text-5xl font-semibold uppercase tracking-[0.35em] text-primary">
-            Gallery
-          </h1>
-        </section>
+      <main className="gallery-main grow pb-24 md:pb-28">
+        <div className="gallery-top">
+          <section className="px-4 text-center md:px-12">
+            <h1 className="festive-title mb-0 pl-[0.35em] text-[clamp(2rem,7vw,3rem)] font-semibold uppercase leading-[1.2] tracking-[0.35em] text-white">
+              Gallery
+            </h1>
+          </section>
 
-        <section className="mt-10 flex flex-wrap justify-center gap-3 px-4 md:mt-12 md:px-12">
-          {categoryFilters.map((filter) => (
-            <button
-              key={filter}
-              type="button"
-              onClick={() => handleFilterChange(filter)}
-              className={
-                activeFilter === filter
-                  ? 'rounded-full bg-surface-container-highest px-6 py-3 text-sm font-semibold text-on-surface shadow-sm'
-                  : 'rounded-full border border-outline/70 px-6 py-3 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary'
-              }
-            >
-              {filter}
-            </button>
-          ))}
-        </section>
+          <section className="mt-10 flex flex-wrap justify-center gap-3 px-4 md:mt-12 md:px-12">
+            {categoryFilters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => handleFilterChange(filter)}
+                className={
+                  activeFilter === filter
+                    ? 'rounded-full border border-transparent bg-surface-container-highest px-6 py-3 text-sm font-semibold text-on-surface shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+                    : 'rounded-full border border-outline/70 px-6 py-3 text-sm font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+                }
+              >
+                {filter}
+              </button>
+            ))}
+          </section>
+        </div>
 
-        <section className="perspective-container relative mt-12 flex h-115 items-center justify-center overflow-hidden px-4 md:mt-16 md:h-135 md:px-12">
-          <button
-            type="button"
-            aria-label="Previous image"
-            className="absolute left-2 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-outline/60 bg-background/90 text-primary shadow-lg backdrop-blur-sm transition-transform hover:scale-105 md:left-8"
+        <SnowDrift variant="gallery" />
+
+        <section className="perspective-container relative z-20 mt-2 flex h-115 items-center justify-center overflow-hidden px-4 md:mt-4 md:h-135 md:px-12">
+          <CarouselArrow
+            direction="prev"
+            label="Previous image"
             onClick={() => scrollCarousel(-1)}
-          >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M15 18l-6-6 6-6"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2.5"
-              />
-            </svg>
-          </button>
+            className="left-2 md:left-8"
+          />
 
           <div className="carousel-track w-full overflow-hidden px-10 py-8 md:px-16" aria-label="Gallery carousel">
             {visibleItems.length > 0 ? (
@@ -378,7 +374,7 @@ export function GalleryPage() {
                         />
                         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                         <div className="absolute inset-0 flex items-end p-4 md:p-5">
-                          <div className="flex items-center gap-1 rounded-full bg-black/45 px-3 py-2 text-xs font-semibold tracking-[0.2em] text-primary backdrop-blur-md">
+                          <div className="flex items-center gap-1 rounded-full bg-black/45 px-3 py-2 text-xs font-semibold tracking-[0.2em] text-[#fff7ee] backdrop-blur-md">
                             <span>{item.label}</span>
                             {item.tags?.map((tag) => (
                               <img
@@ -448,22 +444,12 @@ export function GalleryPage() {
             )}
           </div>
 
-          <button
-            type="button"
-            aria-label="Next image"
-            className="absolute right-2 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-outline/60 bg-background/90 text-primary shadow-lg backdrop-blur-sm transition-transform hover:scale-105 md:right-8"
+          <CarouselArrow
+            direction="next"
+            label="Next image"
             onClick={() => scrollCarousel(1)}
-          >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M9 6l6 6-6 6"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2.5"
-              />
-            </svg>
-          </button>
+            className="right-2 md:right-8"
+          />
         </section>
       </main>
 

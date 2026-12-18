@@ -32,7 +32,7 @@ export function OrderNowDropdown({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button className={cn('group', triggerClassName)} variant="default">
+        <Button className={cn('group', triggerClassName)} variant="festive">
           {label}
           <ChevronDown className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
         </Button>
@@ -40,14 +40,18 @@ export function OrderNowDropdown({
       <DropdownMenuContent
         align={align}
         className={cn(
-          'mt-4 w-[min(22rem,calc(100vw-2rem))] rounded-3xl border border-[#d8ad97] bg-[#efcdbb] p-2 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.28)]',
+          'mt-4 w-[min(22rem,calc(100vw-2rem))] rounded-3xl border border-[#e8b9ac] bg-[linear-gradient(180deg,#fffaf4_0%,#ffe9dd_100%)] p-2 text-[#1d2b20] shadow-[0_24px_80px_-24px_rgba(30,6,8,0.6),0_12px_32px_-16px_rgba(30,6,8,0.5)]',
           contentClassName,
         )}
       >
         {orderLinks.map((link) => (
-          <DropdownMenuItem key={link.label} asChild className="overflow-hidden rounded-3xl p-0 focus:bg-transparent">
+          <DropdownMenuItem
+            key={link.label}
+            asChild
+            className="overflow-hidden rounded-3xl p-0 focus:bg-transparent data-highlighted:bg-transparent"
+          >
             <a
-              className="flex w-full items-center justify-between rounded-3xl px-5 py-4 text-base font-semibold text-foreground transition-colors hover:bg-[#d8ad97] hover:text-foreground data-highlighted:bg-[#d8ad97] data-highlighted:text-foreground"
+              className="flex w-full items-center justify-between rounded-3xl px-5 py-4 text-base font-semibold text-[#1d2b20] transition-colors hover:bg-[#ffd6cb] focus:bg-[#ffd6cb] data-highlighted:bg-[#ffd6cb] data-highlighted:text-[#1d2b20]"
               href={link.href}
               rel="noreferrer noopener"
               target="_blank"

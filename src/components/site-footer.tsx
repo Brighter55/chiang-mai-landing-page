@@ -4,10 +4,13 @@ const assets = {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/20 bg-card px-4 py-16 md:px-12" id="footer">
+    <footer
+      className="border-t-4 border-[#fff3d6]/45 bg-[linear-gradient(180deg,#076a3a_0%,#044d29_100%)] px-4 py-16 md:px-12"
+      id="footer"
+    >
       <div className="mx-auto max-w-6xl">
         <div className="mb-16 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <div className="min-h-[200px] overflow-hidden rounded-xl border border-border/30 shadow-lg">
+          <div className="min-h-[200px] overflow-hidden rounded-xl border border-border/30 shadow-[0_10px_15px_-3px_rgba(0,0,0,0.45),0_4px_6px_-4px_rgba(0,0,0,0.4)]">
             <a
               href="https://maps.apple/p/__Ih8~Qere5hB2"
               target="_blank"
@@ -45,7 +48,7 @@ export function SiteFooter() {
         <div className="flex flex-col items-center justify-center gap-6 border-t border-border/20 pt-8 md:flex-row">
           <div className="flex items-center gap-4">
             <a
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background transition-colors hover:bg-primary"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#097742] transition-colors hover:bg-[#f01126] hover:text-[#fffaf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               href="https://www.facebook.com/chiangmaistl1/"
               target="_blank"
               rel="noopener noreferrer"

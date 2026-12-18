@@ -42,7 +42,10 @@ const InputComponent = React.forwardRef<
   React.InputHTMLAttributes<HTMLInputElement>
 >(({ className, ...props }, ref) => (
   <Input
-    className={cn('rounded-xl', className)}
+    className={cn(
+      'rounded-xl border-[#fff3d6]/45 bg-[#5e0810] text-white placeholder:text-[#f4fff6]/50 focus:border-primary focus:ring-primary/20',
+      className,
+    )}
     ref={ref}
     {...props}
   />

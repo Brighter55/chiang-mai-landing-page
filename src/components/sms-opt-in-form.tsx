@@ -62,7 +62,7 @@ export function SmsOptInForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-[2rem] border border-border/30 bg-card p-8 text-center shadow-xl">
+      <div className="relative z-20 rounded-[2rem] border-2 border-[#fff3d6]/30 bg-[linear-gradient(180deg,#a80d17_0%,#7f0912_100%)] p-8 text-center shadow-[0_20px_25px_-5px_rgba(0,0,0,0.4),0_8px_10px_-6px_rgba(0,0,0,0.35)]">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/15">
           <svg className="h-7 w-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -77,7 +77,10 @@ export function SmsOptInForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-[2rem] border border-border/30 bg-card p-8 shadow-xl">
+    <form
+      onSubmit={handleSubmit}
+      className="relative z-20 rounded-[2rem] border-2 border-[#fff3d6]/30 bg-[linear-gradient(180deg,#a80d17_0%,#7f0912_100%)] p-8 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.4),0_8px_10px_-6px_rgba(0,0,0,0.35)]"
+    >
       <h3 className="mb-2 text-xl font-bold text-foreground">Get SMS Updates</h3>
       <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
         Get notified by text message when your pickup order is ready.
@@ -113,13 +116,13 @@ export function SmsOptInForm() {
       </div>
 
       {error && (
-        <p className="mb-4 text-sm font-medium text-destructive">{error}</p>
+        <p className="mb-4 text-sm font-medium text-[#ffcfc4]">{error}</p>
       )}
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-lg transition-all hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-xl disabled:opacity-50"
+        className="w-full rounded-full bg-[linear-gradient(180deg,#ffffff_0%,#fff0d2_100%)] px-6 py-3 text-sm font-bold text-[#b60d18] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.45),0_4px_6px_-4px_rgba(0,0,0,0.4)] transition-all hover:-translate-y-0.5 hover:scale-[1.02] hover:brightness-[1.03] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:scale-100"
       >
         {submitting ? 'Signing Up...' : 'Sign Up for SMS'}
       </button>
